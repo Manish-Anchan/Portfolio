@@ -3,3 +3,7 @@ node_modules/
 out/
 *.tsbuildinfo
 .env*
+.vercel/
+Maneesh-Portfolio.html
+Maneesh-Portfolio-Source.zip
+/AGENTS.md

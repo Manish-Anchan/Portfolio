@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 const read = path => readFileSync('out'+path.split('?')[0]);
 const uri = (path,mime) => 'data:'+mime+';base64,'+read(path).toString('base64');
 const html = read('/index.html').toString()
+ // The standalone file uses embedded data URLs instead of the hosted assets.
+ .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/g,'')
  .replace('href="/Maneesh-Anchan-B.pdf"', () => 'href="'+uri('/Maneesh-Anchan-B.pdf','application/pdf')+'"')
  .replace(/<link rel="preload"[^>]*>/g,'')
  .replace(/<link rel="stylesheet" href="([^"]+)"[^>]*>/g, (_,path) => {
