@@ -1,0 +1,22 @@
+// Create a portable preview from the static export, including local fonts.
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read = path => readFileSync('out'+path.split('?')[0]);
+const uri = (path,mime) => 'data:'+mime+';base64,'+read(path).toString('base64');
+const html = read('/index.html').toString()
+ .replace('href="/Maneesh-Anchan-B.pdf"', () => 'href="'+uri('/Maneesh-Anchan-B.pdf','application/pdf')+'"')
+ .replace(/<link rel="preload"[^>]*>/g,'')
+ .replace(/<link rel="stylesheet" href="([^"]+)"[^>]*>/g, (_,path) => {
+   const css = read(path).toString().replace(/url\((\/[^)]+\.woff2?)\)/g,
+      (_,file) => 'url('+uri(file,'font/'+file.split('.').pop())+')');
+   return '<style>'+css+'</style>';
+ })
+ .replace(/href="(\/icon.svg[^"]*)"/g,(_,file) => 'href="'+uri(file,'image/svg+xml')+'"')
+ .replace(/<script src="([^"]+)"([^>]*)>/g,(_,file,attrs) => '<script src="'+uri(file,'text/javascript')+'"'+attrs+'>');
+assert.equal(html.match(/<details/g)?.length,4);
+assert.equal(html.match(/class="node n/g)?.length,5);
+assert.equal(html.match(/class="wire"/g)?.length,5);
+assert.ok(html.includes('Explore project architecture'));
+for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="'+id+'"'));
+assert(!/\+91[ -]?\d{5}[ -]?\d{5}\b/.test(html),'Unexpected phone number in preview');
+writeFileSync('Maneesh-Portfolio.html',html);
