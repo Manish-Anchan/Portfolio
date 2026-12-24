@@ -1,6 +1,6 @@
 export const projects = [
   {
-    name: 'Ensemble', type: 'Speech synthesis', repo: 'Ensemble',
+    id: 'ensemble', name: 'Ensemble', type: 'Speech synthesis', repo: 'Ensemble',
     line: 'From a book to a full cast',
     description: 'A reader for PDF and EPUB books that turns prose into a script, assigns voices to the cast and streams each line as it’s spoken.',
     question: 'Who said that?',
@@ -9,17 +9,17 @@ export const projects = [
     tools: 'Python, FastAPI, Kokoro-82M, ONNX Runtime, React'
   },
   {
-    name: 'NovaTech KnowledgeHub', type: 'Information retrieval', repo: 'enterprise-rag-app',
+    id: 'novatech', name: 'NovaTech KnowledgeHub', type: 'Information retrieval', repo: 'enterprise-rag-app',
     line: 'Is a better first result worth 122 ms?',
     description: 'A document assistant that answers questions about company policies and points readers to the source. I tested how often the right result came first.',
     question: 'What changed with reranking?',
-    detail: 'I compared Qdrant vector search with the same search followed by a FlashRank cross-encoder. Across 90 synthetic queries on 15 documents, the target appeared first for 78 queries, up from 72.',
-    build: 'Mean reciprocal rank rose from 0.884 to 0.925. Average retrieval time increased from 966.3 to 1,088.4 ms. These figures measure search on this dataset, not the quality of generated answers.',
+    detail: 'I compared Qdrant vector search with the same search followed by a FlashRank cross-encoder. FlashRank scores each candidate against the question before the top passages go to the language model.',
+    build: 'The benchmark measures how well search finds a relevant passage. It doesn’t score the final answer.',
     tools: 'LangGraph, Qdrant, FlashRank, Gemini embeddings, FastAPI',
     demo: 'https://enterprise-rag-app.vercel.app/'
   },
   {
-    name: 'GitPulse', type: 'Developer tools', repo: 'gitpulse',
+    id: 'gitpulse', name: 'GitPulse', type: 'Developer tools', repo: 'gitpulse',
     line: 'Ask what changed in a repository',
     description: 'A codebase assistant that can read a diff, search for a symbol and check recent commits. You can follow the tools it calls as it works.',
     question: 'How much can the agent do?',
@@ -28,7 +28,7 @@ export const projects = [
     tools: 'Python, FastMCP, FastAPI, Git, Server-Sent Events'
   },
   {
-    name: 'Email Agent', type: 'Workflow automation', repo: 'EmailAgent',
+    id: 'email-agent', name: 'Email Agent', type: 'Workflow automation', repo: 'EmailAgent',
     line: 'Draft a reply with the conversation in view',
     description: 'A Gmail assistant that classifies incoming messages, looks up earlier correspondence and drafts a response for review.',
     question: 'Where does a person step in?',

@@ -72,5 +72,13 @@ export default function Signal(){
       </button>)}
     </div>
     <figcaption aria-live="polite"><strong>{diagram.nodes[active][0]}</strong>{diagram.nodes[active][2]}</figcaption>
+    <a className="projectLink" href={'#'+diagram.name.toLowerCase()} onClick={(event)=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target=document.getElementById(diagram.name.toLowerCase());
+      if(target instanceof HTMLDetailsElement){
+        target.open=true;
+        target.querySelector('summary')?.focus({preventScroll:true});
+      }
+    }}>View {diagram.name} project ↓</a>
   </figure>
 }

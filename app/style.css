@@ -148,3 +148,50 @@ footer {padding:32px 0;border-top:1px solid var(--line)}
     details[open]::details-content {height:auto}
   }
 }
+
+nav a {position:relative}
+nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;right:0;height:2px;background:var(--accent)}
+.projectLink {display:inline-block;font-size:15px;color:var(--hover);font-weight:500;padding:4px 0}
+#skills dl,#skills dd {margin:0}
+#skills dl div {display:grid;grid-template-columns:32% 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+#skills dl div:first-child {padding-top:0}
+#skills dt {font-weight:500}
+#skills dd,.benchmark .cost {color:var(--muted)}
+.stack {padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.stack li {border:1px solid var(--line);padding:4px 8px;border-radius:4px;font-size:13px}
+.story .actions {gap:12px;margin-top:22px}
+.story .actions a:not(.primary) {border:1px solid var(--line);padding:10px 16px;border-radius:5px}
+.story .actions a:hover {border-color:var(--accent)}
+.story .actions a:first-child:not(:only-child) {background:var(--button);color:var(--paper)}
+.story .actions a:first-child:not(:only-child) span {color:inherit}
+.benchmark {margin:0 0 44px 9%;padding:24px 0 0;border-top:1px solid var(--line)}
+.benchHead,.metrics {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.benchHead {justify-content:space-between}
+.benchHead small {color:var(--muted)}
+.metrics {margin:14px 0 20px}
+.metrics button {font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:5px}
+.metrics button[aria-pressed=true] {color:var(--hover);border-color:var(--accent)}
+.result {display:grid;grid-template-columns:130px 1fr 68px;align-items:center;gap:16px;margin-bottom:12px;font-size:15px}
+.result div {background:var(--line)}
+.result i {display:block;height:10px;background:var(--muted)}
+.result+.result i {background:var(--accent)}
+.result b {font:400 15px 'Geist Mono',monospace;text-align:right}
+.benchmark p {font-size:16px}
+.benchmark .cost {margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.result i{transition:width .35s ease}}
+/* Keep the incoming anchor stable while switching away from an open case study. */
+#work:has(details:target[open]) details:not([open])::details-content {transition:none}
+@media(max-width:800px){
+  .benchmark{margin-left:0}
+  .story{gap:24px}
+  #skills dl div{grid-template-columns:1fr;gap:3px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr}
+  .result{grid-template-columns:1fr auto;gap:6px}
+  .result div{grid-row:2;grid-column:1/-1}
+}
+@media(max-width:430px){
+  nav{gap:10px;font-size:13px}
+  .brand{font-size:23px}
+  .theme{height:32px;width:32px}
+}
+@media(max-width:355px){nav{gap:7px;font-size:12px}.brand{font-size:21px}}

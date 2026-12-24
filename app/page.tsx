@@ -1,6 +1,7 @@
 import Email from './Email';
 import Reveal from './Reveal';
-import Theme from './Theme';
+import Navigation from './Navigation';
+import Benchmark from './Benchmark';
 import Signal from './Signal';
 import {projects} from './projects';
 
@@ -12,7 +13,7 @@ export default function Home(){
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header><a href="#main" className="brand" aria-label="Maneesh Anchan B, home"><i/>MA<span>.</span></a>
-      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↓</a><Theme/></nav>
+      <Navigation/>
     </header>
     <main id="main">
       <section className="hero" aria-label="Introduction">
@@ -25,16 +26,27 @@ export default function Home(){
       </section>
       <section id="work">
         <div className="sectionTitle"><h2>Selected work</h2><small>04 projects</small></div>
-        {projects.map((p,i)=><details key={p.repo} name="work">
+        {projects.map((p,i)=><details key={p.repo} name="work" id={p.id} open={i===0}>
           <summary><small>0{i+1}</small><div><h3>{p.name}</h3><p>{p.line}</p></div><small>{p.type}</small><i/></summary>
           <div className="story">
             <div><p className="lead">{p.description}</p>
-              <p className="stack">{p.tools}</p>
-              <div className="actions">{p.demo && <a href={p.demo}>Live demo <Arrow/></a>}<a href={github+'/'+p.repo}>Source code <Arrow/></a></div>
+              <ul className="stack">{p.tools.split(', ').map(tool=><li key={tool}>{tool}</li>)}</ul>
+              <div className="actions">{p.demo && <a href={p.demo}>Live demo <Arrow/></a>}<a href={github+'/'+p.repo}>GitHub <Arrow/></a></div>
             </div>
             <div><h4>{p.question}</h4><p>{p.detail}</p><p>{p.build}</p></div>
           </div>
+          {p.id==='novatech' && <Benchmark/>}
         </details>)}
+      </section>
+      <section id="skills" className="split">
+        <h2>Technical skills</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, SQL, C++, TypeScript</dd></div>
+          <div><dt>AI engineering</dt><dd>LangGraph, LangChain, MCP, RAG</dd></div>
+          <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, WebSockets, REST</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, AWS EC2, Azure, Git</dd></div>
+          <div><dt>Search &amp; evaluation</dt><dd>Qdrant, FlashRank, RAGAS, Pydantic Logfire</dd></div>
+        </dl>
       </section>
       <section id="about" className="split">
         <h2>About me</h2>
