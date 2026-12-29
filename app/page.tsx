@@ -26,33 +26,34 @@ export default function Home(){
         </div>
         <Signal/>
       </section>
-      <svg className="ribbon" viewBox="0 0 1320 110" aria-hidden="true">
-        <path id="ribbonCurve" d="M-25 66 C360 -32 920 156 1345 48" fill="none" stroke="var(--accent)" strokeWidth="42"/>
-        <text dy="6"><textPath href="#ribbonCurve" startOffset="50%" textAnchor="middle">APPLIED AI  ✳  SPEECH SYNTHESIS  ✳  RETRIEVAL  ✳  DEVELOPER TOOLS  ✳  PYTHON  ✳  AUTOMATION  ✳  BACKEND ENGINEERING</textPath></text>
-      </svg>
       <Gallery/>
       <Skills/>
       <section id="about" className="split">
-        <h2>About me</h2>
-        <div>
-          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I’m drawn to both applied AI and backend engineering.</p>
-        <p>I enjoy figuring out what a task needs from an AI agent, which steps are better handled by ordinary code, and where a person should have the final say.</p>
-        <p>I work mostly in Python with FastAPI, LangGraph and PostgreSQL. I use React and TypeScript to build the interfaces.</p>
+        <h2>About me<span>.</span></h2>
+        <div className="bio">
+          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I like figuring out what happens between someone asking a question and getting an answer they can trust.</p>
+          <p>When I’m building an AI agent, I start by deciding what it should be allowed to do on its own. I’m just as interested in where it should stop and ask for a person’s input.</p>
+          <p>Most of my work is in Python with FastAPI, LangGraph and PostgreSQL. I use React and TypeScript for the parts people interact with.</p>
+        </div>
+        <div className="credentials">
           <div className="degree">
+            <small>Education · 2026</small>
             <strong>B.E. in Artificial Intelligence &amp; Machine Learning</strong>
-            Vivekananda College of Engineering and Technology, Puttur<br/>
-            Class of 2026 · CGPA 8.68/10
+            Vivekananda College of Engineering and Technology, Puttur · CGPA 8.68/10
+          </div>
+          <div className="degree">
+            <small>Certification · 2026</small>
             <a href="https://learn.microsoft.com/api/credentials/share/en-in/ManeeshAnchanB-2685/79533AA7419A72F?sharingId=11C6A410D1D56DD8">GitHub Foundations <Arrow/></a>
+            Verify credential
           </div>
         </div>
       </section>
       <section id="contact" className="split">
-        <div><h2>Get in touch</h2><div className="label availability"><b/>Open to work</div></div>
-        <div>
-          <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or curious about a project, I’d love to hear from you.</p>
-          <Email/>
-          <Social/>
-        </div>
+        <div className="label availability"><b/>Open to work</div>
+        <h2>Let’s build something<span>.</span></h2>
+        <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or have a question about my work, I’d love to hear from you.</p>
+        <Email/>
+        <Social/>
       </section>
       <Reveal/>
     </main>

@@ -17,7 +17,7 @@ My portfolio brings together four projects in applied AI and Python backend deve
 
 Select NovaTech, Ensemble, or GitPulse in the architecture diagram. Hover, tap, or use the keyboard to inspect each step, then follow the project link to the full write-up.
 
-Use the arrow controls, swipe a cover, or choose a project by name in Selected work. The covers are original SVG illustrations. Scrolling through Technical skills highlights each layer of the network.
+Scroll through Selected work to rotate between projects. Swipe, use the arrows, or select a project by name to jump directly to it. Open Project details for the case study or Details & benchmark for NovaTech. The carousel pauses while details are open inline. Use Back to carousel to resume from the same project. Each case study includes an interface mockup. Scroll through Technical skills to see the network change shape across five skill groups, or select a group directly.
 
 The NovaTech write-up includes an interactive comparison of vector search and FlashRank reranking. Across 90 synthetic queries, reranking put a relevant passage first for 78 queries, up from 72, and added 122 ms to average retrieval time. Switch between Hit Rate@1, @3, @5, and mean reciprocal rank to explore the trade-off.
 
@@ -47,9 +47,9 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Source guide
 
-- [app/page.tsx](app/page.tsx) contains the page layout, introduction, skills, and contact links.
-- [app/Gallery.tsx](app/Gallery.tsx) and [app/Cover.tsx](app/Cover.tsx) handle project navigation and vector covers.
-- [app/Skills.tsx](app/Skills.tsx) draws the scroll-responsive skills section.
+- [app/page.tsx](app/page.tsx) contains the page layout, introduction, and contact links.
+- [app/Gallery.tsx](app/Gallery.tsx), [app/Cover.tsx](app/Cover.tsx), [app/ProjectPrint.tsx](app/ProjectPrint.tsx), and [app/Cylinder.tsx](app/Cylinder.tsx) handle navigation, interface mockups, and 3D card transforms.
+- [app/Skills.tsx](app/Skills.tsx) controls the scroll-responsive skill groups. [app/network.ts](app/network.ts) draws the animated network.
 - [app/projects.ts](app/projects.ts) holds project descriptions and repository links.
 - [app/Signal.tsx](app/Signal.tsx) defines the interactive architecture diagrams.
 - [app/Benchmark.tsx](app/Benchmark.tsx) contains the retrieval metrics and comparison chart.

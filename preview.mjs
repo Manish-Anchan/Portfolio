@@ -21,7 +21,7 @@ assert.equal(html.match(/class="wire"/g)?.length,5);
 assert.ok(html.includes('Explore project architecture'));
 assert.ok(html.includes('class="network"'));
 assert.equal(html.match(/href="data:application\/pdf/g)?.length,2);
-for (const id of ['ensemble','novatech','gitpulse','email-agent','skills','ribbonCurve']) assert(html.includes('id="'+id+'"'));
+for (const id of ['ensemble','novatech','gitpulse','email-agent','skills']) assert(html.includes('id="'+id+'"'));
 for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="'+id+'"'));
 assert(!/\+91[ -]?\d{5}[ -]?\d{5}\b/.test(html),'Unexpected phone number in preview');
 writeFileSync('Maneesh-Portfolio.html',html);
