@@ -1,12 +1,14 @@
 import Email from './Email';
 import Reveal from './Reveal';
 import Navigation from './Navigation';
-import Benchmark from './Benchmark';
+import Gallery from './Gallery';
+import Skills from './Skills';
+import Social from './Social';
 import Signal from './Signal';
-import {projects} from './projects';
+
 
 const github = 'https://github.com/Manish-Anchan';
-const linkedin = 'https://www.linkedin.com/in/maneesh-anchan-b-9a8b35265/';
+
 function Arrow(){return <span aria-hidden="true">↗</span>}
 
 export default function Home(){
@@ -18,36 +20,18 @@ export default function Home(){
     <main id="main">
       <section className="hero" aria-label="Introduction">
         <div><div className="label"><b/>AI engineer · Mangaluru, India</div>
-          <h1>Maneesh<br/>Anchan B<span>.</span></h1>
+          <h1><span className="nameLine">Maneesh</span> <span className="nameLine">Anchan B<span>.</span></span></h1>
           <p>I focus on applied AI, building agents that use tools, retrieve information and carry out multi-step tasks.</p>
           <div className="actions"><a className="primary" href="#work">Selected work ↓</a><a className="resume" href="/Maneesh-Anchan-B.pdf" download="Maneesh-Anchan-B.pdf">Resume <span aria-hidden="true">↓</span></a><a href={github}>GitHub <Arrow/></a></div>
         </div>
         <Signal/>
       </section>
-      <section id="work">
-        <div className="sectionTitle"><h2>Selected work</h2><small>04 projects</small></div>
-        {projects.map((p,i)=><details key={p.repo} name="work" id={p.id} open={i===0}>
-          <summary><small>0{i+1}</small><div><h3>{p.name}</h3><p>{p.line}</p></div><small>{p.type}</small><i/></summary>
-          <div className="story">
-            <div><p className="lead">{p.description}</p>
-              <ul className="stack">{p.tools.split(', ').map(tool=><li key={tool}>{tool}</li>)}</ul>
-              <div className="actions">{p.demo && <a href={p.demo}>Live demo <Arrow/></a>}<a href={github+'/'+p.repo}>GitHub <Arrow/></a></div>
-            </div>
-            <div><h4>{p.question}</h4><p>{p.detail}</p><p>{p.build}</p></div>
-          </div>
-          {p.id==='novatech' && <Benchmark/>}
-        </details>)}
-      </section>
-      <section id="skills" className="split">
-        <h2>Technical skills</h2>
-        <dl>
-          <div><dt>Languages</dt><dd>Python, SQL, C++, TypeScript</dd></div>
-          <div><dt>AI engineering</dt><dd>LangGraph, LangChain, MCP, RAG</dd></div>
-          <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, WebSockets, REST</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, AWS EC2, Azure, Git</dd></div>
-          <div><dt>Search &amp; evaluation</dt><dd>Qdrant, FlashRank, RAGAS, Pydantic Logfire</dd></div>
-        </dl>
-      </section>
+      <svg className="ribbon" viewBox="0 0 1320 110" aria-hidden="true">
+        <path id="ribbonCurve" d="M-25 66 C360 -32 920 156 1345 48" fill="none" stroke="var(--accent)" strokeWidth="42"/>
+        <text dy="6"><textPath href="#ribbonCurve" startOffset="50%" textAnchor="middle">APPLIED AI  ✳  SPEECH SYNTHESIS  ✳  RETRIEVAL  ✳  DEVELOPER TOOLS  ✳  PYTHON  ✳  AUTOMATION  ✳  BACKEND ENGINEERING</textPath></text>
+      </svg>
+      <Gallery/>
+      <Skills/>
       <section id="about" className="split">
         <h2>About me</h2>
         <div>
@@ -67,7 +51,7 @@ export default function Home(){
         <div>
           <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or curious about a project, I’d love to hear from you.</p>
           <Email/>
-          <div className="actions"><a href={linkedin}>LinkedIn <Arrow/></a><a href={github}>GitHub <Arrow/></a></div>
+          <Social/>
         </div>
       </section>
       <Reveal/>

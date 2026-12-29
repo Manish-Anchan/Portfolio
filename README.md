@@ -17,6 +17,8 @@ My portfolio brings together four projects in applied AI and Python backend deve
 
 Select NovaTech, Ensemble, or GitPulse in the architecture diagram. Hover, tap, or use the keyboard to inspect each step, then follow the project link to the full write-up.
 
+Use the arrow controls, swipe a cover, or choose a project by name in Selected work. The covers are original SVG illustrations. Scrolling through Technical skills highlights each layer of the network.
+
 The NovaTech write-up includes an interactive comparison of vector search and FlashRank reranking. Across 90 synthetic queries, reranking put a relevant passage first for 78 queries, up from 72, and added 122 ms to average retrieval time. Switch between Hit Rate@1, @3, @5, and mean reciprocal rank to explore the trade-off.
 
 ## Run locally
@@ -46,6 +48,8 @@ Open [localhost:3000](http://localhost:3000).
 ## Source guide
 
 - [app/page.tsx](app/page.tsx) contains the page layout, introduction, skills, and contact links.
+- [app/Gallery.tsx](app/Gallery.tsx) and [app/Cover.tsx](app/Cover.tsx) handle project navigation and vector covers.
+- [app/Skills.tsx](app/Skills.tsx) draws the scroll-responsive skills section.
 - [app/projects.ts](app/projects.ts) holds project descriptions and repository links.
 - [app/Signal.tsx](app/Signal.tsx) defines the interactive architecture diagrams.
 - [app/Benchmark.tsx](app/Benchmark.tsx) contains the retrieval metrics and comparison chart.

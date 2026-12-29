@@ -9,7 +9,7 @@ html {scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 14px
 body {margin:0 auto; width:min(88%,1260px);background:var(--paper);color:var(--ink);font:400 17px/1.55 'Geist Sans',Arial,sans-serif;letter-spacing:-.018em}
 a,button {color:inherit;text-decoration:none}
 button {font:inherit;cursor:pointer;border:none;background:none}
-a:hover,summary:hover h3,button:hover {color:var(--hover)}
+a:hover,button:hover {color:var(--hover)}
 :focus-visible {outline:3px solid #1d63a2;outline-offset:5px}
 .skip {position:fixed;z-index:11;top:-100px;background:var(--paper)}
 .skip:focus {top:10px}
@@ -20,7 +20,7 @@ header {position:sticky;top:0;z-index:10;height:var(--header-height);
   background:color-mix(in srgb,var(--paper) 86%,transparent);
   -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
 .brand {font-size:28px;font-weight:600;letter-spacing:-.09em}
-.brand span,h1 span,.actions span {color:var(--accent)}
+.brand span,h1 .nameLine span,.actions span {color:var(--accent)}
 nav {gap:clamp(17px,3vw,45px)}
 nav,.actions,footer {font-size:16px;font-weight:500}
 .hero {display:grid;grid-template-columns:55% 45%;align-items:center;padding:clamp(55px,6vw,98px) 0}
@@ -38,18 +38,9 @@ h1 {font-size:clamp(68px,9.3vw,136px);font-weight:500;line-height:.92;letter-spa
 figure {margin-left:5%}
 .sectionTitle {border-top:2px solid;padding:32px 0}
 h2 {font-size:clamp(38px,4vw,62px);font-weight:500;line-height:1.06;letter-spacing:-.06em}
-details {border-top:1px solid var(--line)}
-summary,.story,.split {display:grid;grid-template-columns:9% 1fr 25% 48px;align-items:center}
-summary {list-style:none;cursor:pointer;padding:30px 0}
-summary::-webkit-details-marker {display:none}
-summary small,summary p, .stack,.degree {color:var(--muted)}
+.story,.split {display:grid;align-items:center}
+.stack,.degree {color:var(--muted)}
 h3 {font-size:clamp(25px,2.6vw,40px);font-weight:500;letter-spacing:-.05em;line-height:1.18}
-summary p {margin-top:6px}
-summary i {width:44px;height:44px;border:1px solid var(--line);border-radius:50%;position:relative;justify-self:end}
-summary i:before,summary i:after {position:absolute;content:'';background:currentColor;top:50%;left:30%;width:40%;height:1px}
-summary i:after {transform:rotate(90deg)}
-[open] summary i {background:var(--ink);color:var(--paper)}
-[open] summary i:after {transform:rotate(0)}
 .story {margin:8px 0 50px 9%;grid-template-columns:42% 1fr;gap:7%;align-items:start}
 .story p+p,.split p+p {margin-top:18px}
 .stack,.degree {font-size:15px}
@@ -64,10 +55,6 @@ footer {padding:32px 0;border-top:1px solid var(--line)}
   h1{font-size:clamp(54px,17vw,110px);margin:23px 0}
   .hero p{width:100%}
   figure{width:min(90%,430px);margin:auto}
-  summary{grid-template-columns:36px 1fr 40px;padding:24px 0}
-  summary small:nth-of-type(2){display:none}
-  summary p{font-size:15px;padding-right:8px}
-  summary i{width:34px;height:34px}
   .story,.split{grid-template-columns:1fr;gap:28px;margin-left:0}
   .split{padding:42px 0}
   small,.label,figcaption{font-size:11px}
@@ -140,23 +127,13 @@ footer {padding:32px 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){
   @keyframes rise {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .revealed {animation:rise .45s ease-out}
-  summary i,summary i:after,nav a {transition:transform .25s ease,background-color .25s,color .2s}
-  details[open] .story {animation:rise .28s ease-out}
-  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
-    details {interpolate-size:allow-keywords}
-    details::details-content {height:0;overflow:clip;transition:height .32s ease,content-visibility .32s allow-discrete}
-    details[open]::details-content {height:auto}
-  }
+  nav a {transition:color .2s}
 }
 
 nav a {position:relative}
 nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;right:0;height:2px;background:var(--accent)}
 .projectLink {display:inline-block;font-size:15px;color:var(--hover);font-weight:500;padding:4px 0}
-#skills dl,#skills dd {margin:0}
-#skills dl div {display:grid;grid-template-columns:32% 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-#skills dl div:first-child {padding-top:0}
-#skills dt {font-weight:500}
-#skills dd,.benchmark .cost {color:var(--muted)}
+.benchmark .cost {color:var(--muted)}
 .stack {padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
 .stack li {border:1px solid var(--line);padding:4px 8px;border-radius:4px;font-size:13px}
 .story .actions {gap:12px;margin-top:22px}
@@ -179,12 +156,9 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
 .benchmark p {font-size:16px}
 .benchmark .cost {margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.result i{transition:width .35s ease}}
-/* Keep the incoming anchor stable while switching away from an open case study. */
-#work:has(details:target[open]) details:not([open])::details-content {transition:none}
 @media(max-width:800px){
   .benchmark{margin-left:0}
   .story{gap:24px}
-  #skills dl div{grid-template-columns:1fr;gap:3px}
   .metrics{display:grid;grid-template-columns:1fr 1fr}
   .result{grid-template-columns:1fr auto;gap:6px}
   .result div{grid-row:2;grid-column:1/-1}
@@ -195,3 +169,90 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
   .theme{height:32px;width:32px}
 }
 @media(max-width:355px){nav{gap:7px;font-size:12px}.brand{font-size:21px}}
+
+/* V2 typography and ribbon */
+.nameLine{display:block;color:var(--ink)}
+.ribbon{display:block;width:100%;margin:-2% 0 3%;overflow:hidden}
+.ribbon text{fill:#141414;font:500 17px 'Geist Mono',monospace;letter-spacing:1px;word-spacing:5px}
+#work{position:relative;padding-bottom:20px}
+.workAnchor{position:absolute;top:0;left:0;width:1px;height:1px}
+#work .sectionTitle{border:0;padding-bottom:16px}
+.pager,.projectTabs,.social,.social a,.skillRows h3{display:flex;align-items:center}
+.pager{gap:10px}
+.pager small{margin-right:12px}
+.pager button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:24px}
+.pager button:hover{color:var(--paper);background:var(--ink)}
+.stage{display:grid;place-items:center;perspective:1350px;overflow:clip;padding:3% 0 4%;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.print{width:53%;grid-area:1/1;box-shadow:0 14px 32px #0003;overflow:hidden;border-radius:12px;backface-visibility:hidden}
+.print svg{font-family:"Geist Sans",Arial,sans-serif;display:block;width:100%;pointer-events:none}
+.print[data-position="0"]{z-index:2}
+.print[data-position="-1"]{transform:translateX(-90%) scale(.84) rotateY(-35deg);filter:brightness(.66)}
+.print[data-position="1"]{transform:translateX(90%) scale(.84) rotateY(35deg);filter:brightness(.66)}
+.print[data-position="2"]{opacity:0;transform:scale(.52);pointer-events:none;z-index:-1}
+.print:not([data-position="0"]):hover{filter:brightness(.94);cursor:pointer}
+.projectTabs{justify-content:center;gap:clamp(14px,3vw,52px);border-bottom:1px solid var(--line);margin-bottom:30px}
+.projectTabs button{padding:10px 0 14px;border-bottom:2px solid transparent;color:var(--muted);font-size:16px}
+.projectTabs button[aria-pressed=true],.projectTabs button:hover{border-color:var(--accent);color:var(--ink)}
+.workHeading small,.skillRows [data-active=true] small{color:var(--hover)}
+.workHeading h3{font-size:clamp(32px,4.4vw,68px);margin:4px 0 25px;line-height:1.04}
+.story,.benchmark{margin-left:0}
+.story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.benchmark .cost{color:var(--muted)}
+#skills{display:grid;grid-template-columns:42% 1fr;gap:6%;border-top:1px solid var(--ink);padding:64px 0}
+.skillHeading{position:sticky;top:24vh;align-self:start}
+.network{width:min(90%,420px);margin-top:28px;display:block}
+.network line{stroke:var(--line);stroke-width:1}
+.network circle{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.network line.lit{stroke:var(--accent);stroke-width:2}
+.network circle.lit{fill:var(--accent)}
+.skillRows>div{padding:clamp(30px,4vw,65px) 0;border-top:1px solid var(--line)}
+.skillRows>div:first-child{border:0;padding-top:0}
+.skillRows>div:last-child{padding-bottom:0}
+.skillRows h3{gap:18px;font-size:clamp(26px,2.5vw,38px)}
+.skillRows small{color:var(--muted)}
+.skillRows ul{display:flex;flex-wrap:wrap;gap:9px;padding:0;list-style:none;margin:20px 0 0}
+.skillRows li{border:1px solid var(--line);border-radius:7px;padding:9px 14px;color:var(--copy)}
+.skillRows [data-active=true] li{border-color:color-mix(in srgb,var(--accent) 58%,var(--line));color:var(--ink)}
+.social{flex-wrap:wrap;gap:12px;margin-top:28px}
+.social a{gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.social a:hover,.social a:focus-visible{border-color:var(--accent);color:var(--hover)}
+.social svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social span{color:var(--hover)}
+@media(max-width:800px){
+  .story,#skills{grid-template-columns:1fr}
+  #skills{gap:16px;padding:42px 0}
+  .skillHeading{position:static}
+  .network{display:none}
+  .skillRows>div:first-child{padding-top:18px}
+  .skillRows li{padding:7px 10px;font-size:15px}
+  .print{width:72%;border-radius:7px}
+  .stage{padding:6% 0}
+  .projectTabs{gap:0;justify-content:space-between}
+  .projectTabs button{font-size:clamp(12px,3.3vw,16px)}
+  .pager small{display:none}
+  .pager button{height:40px;width:40px;font-size:19px}
+  .pager{gap:5px}
+  #work h2{font-size:clamp(27px,8vw,42px)}
+  .social{display:grid;grid-template-columns:1fr 1fr}
+  .social a{justify-content:center;gap:7px;padding:12px 4px}
+  .ribbon{display:none}
+  #work .sectionTitle{border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes liftType{from{transform:translateY(22%);opacity:0;clip-path:inset(0 0 100%)}to{transform:none;opacity:1;clip-path:inset(-15%)}}
+  .nameLine{animation:liftType .72s cubic-bezier(.2,.7,.2,1) both}
+  .nameLine+.nameLine{animation-delay:.11s}
+  .workStory{animation:rise .38s ease-out}
+  .print{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .32s,filter .32s}
+  .network line,.network circle,.skillRows li,.social a,.social svg{transition:transform .38s ease,color .38s ease,stroke .38s ease,fill .38s ease,border-color .38s ease}
+  .skillRows [data-active=true] li{transform:translateY(-4px)}
+  .skillRows li:nth-child(2){transition-delay:.04s}
+  .skillRows li:nth-child(3){transition-delay:.08s}
+  .skillRows li:nth-child(4){transition-delay:.12s}
+  .social a:hover svg,.social a:focus-visible svg{transform:translateY(-3px) rotate(-9deg) scale(1.1)}
+  @supports (animation-timeline:view()){
+    @keyframes enterRow{from{opacity:.5;transform:translateY(30px)}to{opacity:1;transform:none}}
+    .skillRows>div{animation:enterRow linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  }
+}
