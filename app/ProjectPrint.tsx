@@ -6,14 +6,15 @@ const names=['Ensemble','NovaTech','GitPulse','Email Agent'];
 const series=Array.from({length:42},(_,i)=>i);
 
 // Four vector prints, each drawn from the subject of the project.
-export default memo(function ProjectPrint({index}:{index:number}){
+export default memo(function ProjectPrint({index:position}:{index:number}){
+  const index=projects[position].art;
   const paper=colors[index];
   const ink='#161616';
   return <svg viewBox="0 0 720 404" aria-hidden="true" fill={ink}>
     <rect width="720" height="404" fill={paper}/>
     <g fontFamily="Geist Mono, monospace" fontSize="15" letterSpacing="1">
-      <text x="32" y="40">MA / 0{index+1}</text>
-      <text x="688" y="40" textAnchor="end">{projects[index].type.toUpperCase()}</text>
+      <text x="32" y="40">MA / 0{position+1}</text>
+      <text x="688" y="40" textAnchor="end">{projects[position].type.toUpperCase()}</text>
     </g>
     <text x="28" y="125" fontSize="82" fontWeight="600" letterSpacing="-5">{names[index]}</text>
     {index===0 && <g stroke={ink} strokeWidth="2.4" fill="none">

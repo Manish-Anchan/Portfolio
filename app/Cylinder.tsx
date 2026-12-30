@@ -29,7 +29,7 @@ export default function Cylinder({active,choose}:{active:number;choose:(index:nu
       if(!drag){
         const dt=last?Math.min(48,time-last):16;
         pos=reduced.matches||Math.abs(delta)<.002
-          ? target.current : pos+delta*(1-Math.exp(-dt/95));
+          ? target.current : pos+delta*(1-Math.exp(-dt/108));
       }
       last=time;
       cards.forEach((card,i)=>{
@@ -54,7 +54,7 @@ export default function Cylinder({active,choose}:{active:number;choose:(index:nu
       if(!drag||!e.isPrimary)return;
       speed=(prevX-e.clientX)/Math.max(1,e.timeStamp-prevTime);
       prevX=e.clientX;prevTime=e.timeStamp;
-      pos=origin+(start-e.clientX)/span;request();
+      pos=origin+Math.max(-1,Math.min(1,(start-e.clientX)/span));request();
     }
     function select(value:number){
       target.current=value;update.current(wrap(value));request();
@@ -67,7 +67,8 @@ export default function Cylinder({active,choose}:{active:number;choose:(index:nu
         select(Math.round(pos)+(x<.18?-1:x>.82?1:0));
       }else{
         const glide=e.timeStamp-prevTime<90?Math.max(-.48,Math.min(.48,speed*.45)):0;
-        select(Math.round(pos+glide));
+        const base=Math.round(origin);
+        select(Math.max(base-1,Math.min(base+1,Math.round(pos+glide))));
       }
     }
     function cancel(){if(drag){drag=false;request()}}

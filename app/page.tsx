@@ -1,3 +1,4 @@
+import Resume from './Resume';
 import Email from './Email';
 import Reveal from './Reveal';
 import Navigation from './Navigation';
@@ -19,10 +20,10 @@ export default function Home(){
     </header>
     <main id="main">
       <section className="hero" aria-label="Introduction">
-        <div><div className="label"><b/>AI engineer · Mangaluru, India</div>
+        <div><div className="role"><strong>AI Engineer</strong><small>Mangaluru, India</small></div>
           <h1><span className="nameLine">Maneesh</span> <span className="nameLine">Anchan B<span>.</span></span></h1>
-          <p>I focus on applied AI, building agents that use tools, retrieve information and carry out multi-step tasks.</p>
-          <div className="actions"><a className="primary" href="#work">Selected work ↓</a><a className="resume" href="/Maneesh-Anchan-B.pdf" download="Maneesh-Anchan-B.pdf">Resume <span aria-hidden="true">↓</span></a><a href={github}>GitHub <Arrow/></a></div>
+          <p>I build software that gives language models a job to do, a set of tools and clear limits.</p>
+          <div className="actions"><a className="primary" href="#work">Selected work ↓</a><Resume/><a href={github}>GitHub <Arrow/></a></div>
         </div>
         <Signal/>
       </section>
@@ -44,13 +45,13 @@ export default function Home(){
           <div className="degree">
             <small>Certification · 2026</small>
             <a href="https://learn.microsoft.com/api/credentials/share/en-in/ManeeshAnchanB-2685/79533AA7419A72F?sharingId=11C6A410D1D56DD8">GitHub Foundations <Arrow/></a>
-            Verify credential
+            Issued in October · View on Microsoft Learn
           </div>
         </div>
       </section>
       <section id="contact" className="split">
         <div className="label availability"><b/>Open to work</div>
-        <h2>Let’s build something<span>.</span></h2>
+        <h2>What should your agent do next<span>?</span></h2>
         <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or have a question about my work, I’d love to hear from you.</p>
         <Email/>
         <Social/>

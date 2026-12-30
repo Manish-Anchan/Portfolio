@@ -2,10 +2,10 @@
 import {useState,useEffect} from 'react';
 
 export default function Theme(){
-  const [light,setLight]=useState(false);
+  const [light,setLight]=useState(true);
   useEffect(()=>{
     try {
-      const saved=localStorage.getItem('portfolio-theme')==='light';
+      const saved=localStorage.getItem('portfolio-theme')!=='dark';
       document.documentElement.classList.toggle('light',saved);
       setLight(saved);
     } catch { /* Storage can be disabled for local files. */ }

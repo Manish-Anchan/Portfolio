@@ -15,9 +15,9 @@ My portfolio brings together four projects in applied AI and Python backend deve
 
 ## Explore the portfolio
 
-Select NovaTech, Ensemble, or GitPulse in the architecture diagram. Hover, tap, or use the keyboard to inspect each step, then follow the project link to the full write-up.
+Pick an example query in NovaTech, Ensemble, or GitPulse to follow a simulated execution path. Hover, tap, or use the keyboard to inspect each step, then follow the project link to the full write-up.
 
-Scroll through Selected work to rotate between projects. Swipe, use the arrows, or select a project by name to jump directly to it. Open Project details for the case study or Details & benchmark for NovaTech. The carousel pauses while details are open inline. Use Back to carousel to resume from the same project. Each case study includes an interface mockup. Scroll through Technical skills to see the network change shape across five skill groups, or select a group directly.
+Scroll through Selected work to rotate between projects. Swipe, use the arrows, or select a project by name to jump directly to it. Open Project details for the case study or Details & benchmark for NovaTech. The carousel pauses while details are open inline. Use Back to carousel to resume from the same project. Scroll through Technical skills to see the network change shape across five skill groups, or select a group directly.
 
 The NovaTech write-up includes an interactive comparison of vector search and FlashRank reranking. Across 90 synthetic queries, reranking put a relevant passage first for 78 queries, up from 72, and added 122 ms to average retrieval time. Switch between Hit Rate@1, @3, @5, and mean reciprocal rank to explore the trade-off.
 
@@ -34,6 +34,12 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
+The site starts in light mode and remembers a visitor’s theme choice. The resume preview uses a local rendering of the single-page PDF. After replacing the PDF, refresh its preview with Poppler before building.
+
+```bash
+pdftoppm -scale-to 1900 -singlefile -png public/Maneesh-Anchan-B.pdf public/resume-preview
+```
+
 ## Build and deploy
 
 | Command | Purpose |
@@ -48,7 +54,7 @@ Open [localhost:3000](http://localhost:3000).
 ## Source guide
 
 - [app/page.tsx](app/page.tsx) contains the page layout, introduction, and contact links.
-- [app/Gallery.tsx](app/Gallery.tsx), [app/Cover.tsx](app/Cover.tsx), [app/ProjectPrint.tsx](app/ProjectPrint.tsx), and [app/Cylinder.tsx](app/Cylinder.tsx) handle navigation, interface mockups, and 3D card transforms.
+- [app/Gallery.tsx](app/Gallery.tsx), [app/ProjectPrint.tsx](app/ProjectPrint.tsx), and [app/Cylinder.tsx](app/Cylinder.tsx) handle navigation, illustrated covers, and 3D card transforms.
 - [app/Skills.tsx](app/Skills.tsx) controls the scroll-responsive skill groups. [app/network.ts](app/network.ts) draws the animated network.
 - [app/projects.ts](app/projects.ts) holds project descriptions and repository links.
 - [app/Signal.tsx](app/Signal.tsx) defines the interactive architecture diagrams.
