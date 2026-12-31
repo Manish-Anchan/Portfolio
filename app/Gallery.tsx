@@ -9,6 +9,7 @@ export default function Gallery(){
   const [active,setActive]=useState(0);
   const p=projects[active];
   const position=useRef(0);
+  const scrollTo=useRef<(value:number)=>void>(()=>{});
   function show(index:number){
     position.current=index;
     setActive(index);
@@ -39,6 +40,7 @@ export default function Gallery(){
       resume.current=active;
       toggle.current?.focus({preventScroll:true});
     }else{
+      scrollTo.current(active);
       previousTop.current=toggle.current!.getBoundingClientRect().top;
     }
     setExpanded(!expanded);
@@ -56,45 +58,38 @@ export default function Gallery(){
       // Match the native hash targets without cycling through intermediate cards.
       stops[index].scrollIntoView({block:'start',behavior:'instant'});
     }
+    scrollTo.current(index);
     show(index);
   }
   function step(by:number){choose((active+by+count)%count)}
   useEffect(()=>{
     const stops=anchors();
-    let frame=0,timer=0,lastSwitch=0;
-    // Pace rapid trackpad input without cancelling native scrolling or hash jumps.
-    let initial=true;
+    let frame=0,timer=0;
     function sync(){
       frame=0;
-      if(track.current?.dataset.expanded==='true')return;
       window.clearTimeout(timer);
+      if(track.current?.dataset.expanded==='true')return;
       const stride=stops[1].offsetTop;
       if(!stride){
         const index=projects.findIndex(item=>'#'+item.id===location.hash);
-        if(index>=0)show(index);
+        const value=index<0?position.current:index;
+        scrollTo.current(value);
+        if(value!==position.current)show(value);
         return;
       }
       const top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      const progress=(top-stops[0].getBoundingClientRect().top)/stride;
-      const next=Math.max(0,Math.min(count-1,Math.round(progress)));
+      const progress=Math.max(0,Math.min(count-1,(top-stops[0].getBoundingClientRect().top)/stride));
       const current=position.current;
-      const linked=location.hash==='#'+projects[next].id && Math.abs(progress-next)<.025;
-      if(initial||linked||progress<-.25||progress>count-.75){
-        initial=false;
-        if(next!==current)show(next);
-        return;
-      }
-      // Keep the selected card stable near the midpoint between two stops.
-      if(current===next||Math.abs(progress-current)<.56)return;
-      const wait=360-(performance.now()-lastSwitch);
-      if(wait>0){
-        timer=window.setTimeout(schedule,wait);
-        return;
-      }
-      const adjacent=current+Math.sign(next-current);
-      show(adjacent);
-      lastSwitch=performance.now();
-      if(next!==adjacent)timer=window.setTimeout(schedule,365);
+      const next=Math.abs(progress-current)<.54?current:Math.round(progress);
+      // Follow the gesture between stops. Settle the ring without moving the page.
+      const fraction=progress-Math.floor(progress);
+      const t=Math.min(1,Math.max(0,(fraction-.12)/.76));
+      const pose=Math.floor(progress)+t*t*(3-2*t);
+      scrollTo.current(pose);
+      if(next!==current)show(next);
+      if(pose!==next)timer=window.setTimeout(()=>{
+        if(track.current?.dataset.expanded!=='true')scrollTo.current(position.current);
+      },155);
     }
     function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
     function follow(){
@@ -132,11 +127,7 @@ export default function Gallery(){
         <button aria-label="Next project" onClick={()=>step(1)}>→</button>
       </div>
     </div>
-    <Cylinder active={active} choose={choose}/>
-    <div role="group" aria-label="Choose project" className="projectTabs">
-      {projects.map((item,i)=><button key={item.id} aria-pressed={i===active}
-        onClick={()=>choose(i)}>{item.id==='novatech'?'NovaTech':item.name}</button>)}
-    </div>
+    <Cylinder active={active} choose={choose} scrollTo={scrollTo}/>
     <article key={p.id} className="workStory">
       <div className="workHeading" aria-live="polite" aria-atomic="true">
         <div><small>{p.type}</small><h3>{p.name}</h3>
@@ -157,6 +148,10 @@ export default function Gallery(){
         </div>
       </div>
     </article>
+    <div role="group" aria-label="Choose project" className="projectTabs">
+      {projects.map((item,i)=><button key={item.id} aria-pressed={i===active}
+        onClick={()=>choose(i)}><small>0{i+1}</small> {item.id==='novatech'?'NovaTech':item.name}</button>)}
+    </div>
     </div>
     <div id="projectDetails" className="caseStudy" hidden={!expanded}>
       {expanded && <>

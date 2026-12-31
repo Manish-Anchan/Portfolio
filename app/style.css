@@ -206,11 +206,9 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
 .pager small{margin-right:12px}
 .pager button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:24px}
 .pager button:hover{color:var(--paper);background:var(--ink)}
-.projectTabs{justify-content:center;gap:clamp(14px,3vw,52px);border-bottom:1px solid var(--line);margin-bottom:30px}
-.projectTabs button{padding:10px 0 14px;border-bottom:2px solid transparent;color:var(--muted);font-size:16px}
+.projectTabs button{padding:10px 0 6px;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
 .projectTabs button[aria-pressed=true],.projectTabs button:hover{border-color:var(--accent);color:var(--ink)}
 .workHeading small{color:var(--muted)}
-.workHeading h3{font-size:clamp(32px,4.4vw,68px);margin:4px 0 25px;line-height:1.04}
 .story,.benchmark{margin-left:0}
 .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .benchmark .cost{color:var(--muted)}
@@ -221,7 +219,7 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
   .pager small{display:none}
   .pager button{height:40px;width:40px;font-size:19px}
   .pager{gap:5px}
-  #work h2{font-size:clamp(27px,8vw,42px)}
+
   #work .sectionTitle{border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -237,12 +235,23 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
 
 /* Project reel */
 #work{border-top:1px solid var(--line);--stride:0px;padding-bottom:0;overflow-anchor:none}
-.cylinder{display:grid;grid-template-columns:100%;place-items:center;perspective:1350px;overflow:clip;padding:3% 0 4%;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;margin:auto}
+.cylinder{position:relative;display:grid;grid-template-columns:100%;place-items:center;perspective:1350px;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;margin:0 auto 2svh;aspect-ratio:5/3;width:min(100%,940px);isolation:isolate}
+.cylinder canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cylinder[data-ring=true] canvas{display:block}
+.cylinder[data-ring=true] [data-slide]{visibility:hidden}
+.cylinder[data-ring=true]::before{content:"";position:absolute;inset:83% 8% 5%;background:var(--ink);opacity:.15;border-radius:50%;filter:blur(16px);z-index:-1}
+:root:not(.light) .cylinder[data-ring=true]::before{background:black;opacity:.75}
+#work .sectionTitle h2{font:500 14px/1.4 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+#work .sectionTitle h2:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:10px}
+#work .projectTabs{justify-content:flex-start;gap:clamp(12px,2vw,36px);margin:0;border:0}
+.projectTabs small{font-size:10px}
+#work .workHeading{grid-template-columns:56% 1fr;gap:5%;min-height:174px}
+#work .workHeading h3{font-size:clamp(34px,4.5vw,78px);margin:5px 0 9px;line-height:.96;letter-spacing:-.065em}
 .cylinder:active{cursor:grabbing}
-.cylinder [data-slide]{width:53%;grid-area:1/1;box-shadow:0 14px 32px #0003;overflow:hidden;border-radius:12px;backface-visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.cylinder [data-slide]{width:62%;grid-area:1/1;box-shadow:0 14px 32px #0003;overflow:hidden;border-radius:12px;backface-visibility:hidden;pointer-events:none;will-change:transform,opacity}
 .cylinder svg{display:block;width:100%;height:auto}
-.workHeading{display:grid;grid-template-columns:47% 1fr;gap:5%;align-items:start;min-height:196px}
-.workHeading h3{font-size:clamp(40px,5.8vw,88px);line-height:.98;margin:12px 0 18px;overflow-wrap:anywhere}
+.workHeading{display:grid;align-items:start}
+.workHeading h3{overflow-wrap:anywhere}
 .workHeading .actions{margin:15px 0 0}
 .projectScene{padding-bottom:26px}
 .openStory{color:var(--hover);padding:4px 0;border-bottom:1px solid}
@@ -252,10 +261,17 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
   #work::after{content:"";display:block;height:calc(3 * var(--stride))}
   #work[data-expanded=false] .projectScene{position:sticky;top:calc(var(--header-height) + 14px);min-height:calc(100svh - var(--header-height) - 14px);padding-bottom:10px}
   #work .sectionTitle{padding:1svh 0}
-  #work h2{font-size:clamp(26px,min(5vw,6svh),62px)}
-  #work .cylinder{width:min(100%,clamp(320px,calc(235svh - 1060px),1260px))}
-  .projectTabs{margin-bottom:2svh}
-  #work .workHeading h3{font-size:clamp(30px,min(5vw,5.5svh),58px);margin:5px 0}
+
+  #work .cylinder{width:min(100%,clamp(300px,calc(150svh - 610px),970px))}
+  @supports (animation-timeline:view()){
+    #work[data-expanded=false]{view-timeline:--reel block}
+    @keyframes arrive{from{translate:28% 8%;opacity:.15}to{translate:0 0;opacity:1}}
+    .projectScene{overflow:clip}
+    #work[data-expanded=false] .cylinder{animation:arrive linear both;animation-timeline:--reel;animation-range:entry 5% entry 68%}
+  }
+  #work .workHeading h3{font-size:clamp(32px,min(4.5vw,6svh),76px)}
+  #work .workHeading{min-height:clamp(174px,20svh,215px)}
+
 }
 .workHeading p{font-size:clamp(17px,1.5vw,22px);line-height:1.4;letter-spacing:-.025em}
 .workHeading .headlineResult{font-size:16px;color:var(--copy);margin-top:12px}
@@ -282,7 +298,10 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
   .benchStats{grid-template-columns:1fr 1fr;font-size:14px}
   .benchStats div:first-child{grid-column:1/-1}
   .benchStats div:first-child strong{font-size:36px}
-  .workHeading{min-height:320px;align-content:start}
+  #work .workHeading{min-height:300px;align-content:start;grid-template-columns:100%;gap:0}
+  #work .projectTabs{justify-content:space-between;gap:6px}
+  #work .projectTabs button{font-size:clamp(12px,3vw,14px)}
+  .projectTabs small{display:none}
   .workHeading h3{margin-bottom:6px}
   .workHeading .headlineResult{margin:6px 0 14px;font-size:15px}
   .workHeading .actions{margin-top:12px}
@@ -297,10 +316,10 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:-7px;left:0;righ
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:780px){
-  .workHeading{grid-template-columns:100%;gap:0}
-  .cylinder{padding:5% 0}
+  #work .workHeading h3{font-size:clamp(32px,8vw,50px)}
+  .cylinder{margin-bottom:1svh}
   .cylinder [data-slide]{width:72%;border-radius:7px}
-  .workHeading h3{font-size:clamp(38px,10vw,60px)}
+
   #work{padding-bottom:32px}
 }
 #work .sectionTitle{border-top:0}
