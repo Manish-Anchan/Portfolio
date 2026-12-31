@@ -32,9 +32,9 @@ export default function Home(){
       <section id="about" className="split">
         <h2>About me<span>.</span></h2>
         <div className="bio">
-          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I like figuring out what happens between someone asking a question and getting an answer they can trust.</p>
-          <p>When I’m building an AI agent, I start by deciding what it should be allowed to do on its own. I’m just as interested in where it should stop and ask for a person’s input.</p>
-          <p>Most of my work is in Python with FastAPI, LangGraph and PostgreSQL. I use React and TypeScript for the parts people interact with.</p>
+          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I like having an idea and being able to turn it into something I can actually use.</p>
+          <p>That curiosity has led me towards language models, AI agents and backend engineering. I enjoy connecting the pieces of an application and figuring out why something works, or why it doesn’t.</p>
+          <p>I’m looking for a team where I can contribute, get thoughtful feedback and become a stronger developer.</p>
         </div>
         <div className="credentials">
           <div className="degree">
