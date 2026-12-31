@@ -10,5 +10,7 @@ export const metadata: Metadata = {
   description: 'Selected work in speech synthesis, retrieval and agent tools by Maneesh Anchan B, an AI engineer in Mangaluru, India.',
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" className="light" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{__html:`try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.classList.remove('light')}catch{}`}}/></head>
+    <body>{children}</body></html>;
 }

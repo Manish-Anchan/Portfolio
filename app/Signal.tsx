@@ -13,23 +13,33 @@ const icons = {
   history:'M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l3 2',
 };
 type NodeInfo = [string, keyof typeof icons, string];
-type Diagram = {name:string; nodes:NodeInfo[]; loop?:boolean};
+type Example={query:string; result:string; steps:(number|null)[]};
+type Diagram = {name:string; examples:Example[]; nodes:NodeInfo[]; loop?:boolean};
 const diagrams: Diagram[] = [
-  {name:'NovaTech', nodes:[
+  {name:'NovaTech',examples:[
+    {query:'Where are the API naming rules?',steps:[null,0,null,1,2],result:'See “Naming conventions” in the API standards guide. Search finds the guide and reranking puts the relevant passage first.'},
+    {query:'What can you help me with?',steps:[0,null,1,null,2],result:'I can find policies and technical guides. The planner recognises a greeting or a general question and skips retrieval.'}
+  ], nodes:[
     ['Planner','route','LangGraph decides whether a question needs document search or a direct reply.'],
     ['Direct reply','input','For conversation or an unrelated question, the planner skips search and passes control to the responder.'],
     ['Search','search','Qdrant finds passages by meaning. FlashRank reorders them before the model sees them.'],
     ['Responder','chip','The model uses the thread history and any passages returned by search to compose a reply.'],
     ['Answer','text','Document answers cite sources so readers can check the original policy.']
   ]},
-  {name:'Ensemble', nodes:[
+  {name:'Ensemble',examples:[
+    {query:'Turn chapter one into an audio drama',steps:[0,0,1,1,2],result:'Mira says “You heard it too?” The director pairs each line with its cast voice, then Kokoro streams the performance.'},
+    {query:'Who should voice Mira?',steps:[0,null,null,null,null],result:'Cast sheet · Mira → Bella. You can audition or replace her voice before generating a script or audio.'}
+  ], nodes:[
     ['Manuscript','book','The parser breaks a PDF or EPUB into chapters and scenes.'],
     ['Cast sheet','text','The casting model maps characters to voices. Readers can edit those assignments.'],
     ['Scene text','book','Each scene supplies the prose and dialogue for the next part of the script.'],
     ['Director','chip','The director combines the cast and scene with prior context to assign speakers, pacing and pauses.'],
     ['Audio','sound','Kokoro voices each line. The browser receives audio and dialogue over WebSockets.']
   ]},
-  {name:'GitPulse',loop:true,nodes:[
+  {name:'GitPulse',loop:true,examples:[
+    {query:'Where is the skills animation drawn?',steps:[0,null,1,null,2,3],result:'search_code found createNetwork in app/network.ts. The agent uses the matching file path to answer.'},
+    {query:'What changed in the last commit?',steps:[null,0,null,1,2,3],result:'git_log and git_diff show a new scroll-driven gallery and inline case studies in commit 5cb2a37.'}
+  ],nodes:[
     ['Agent','chip','The agent chooses repository tools based on the question and what it has already found.'],
     ['Code tools','code','The agent can list files, search code, read text and find TODO comments through MCP.'],
     ['Git tools','history','Git history and diffs help the agent trace a change back to a commit.'],
@@ -47,38 +57,49 @@ const finish='M250 38H25Q14 38 14 49V267Q14 278 25 278H250';
 
 export default function Signal(){
   const [project,setProject]=useState(0);
-  const [selected,setSelected]=useState(0);
+  const [query,setQuery]=useState(0);
+  const [selected,setSelected]=useState<number|null>(null);
   const [hover,setHover]=useState<number|null>(null);
   const active=hover??selected;
   const diagram=diagrams[project];
+  const example=diagram.examples[query];
   const wires=diagram.loop?[...branches,feedback,finish]:[...branches,straight];
+  const edges=[[0,1],[0,2],[1,3],[2,3],...(diagram.loop?[[3,0],[0,4]]:[[3,4]])];
+  function run(i:number){
+    setQuery(i);setSelected(null);setHover(null);
+  }
   return <figure className="architecture" aria-label="Explore project architecture">
+    <div className="explorerTitle"><h2>Explore my systems</h2><small>0{project+1} / 0{diagrams.length}</small></div>
     <div className="switcher" role="group" aria-label="Project">
       {diagrams.map(({name},i)=><button key={name} aria-pressed={i===project}
-        onClick={()=>{setProject(i);setSelected(0);setHover(null)}}>{name}</button>)}
+        onClick={()=>{setProject(i);run(0)}}>{name}</button>)}
     </div>
-    <div className="map" key={project}>
+    <label className="query"><small>Example query</small>
+      <select value={query} onChange={e=>run(Number(e.target.value))}>
+        {diagram.examples.map(({query},i)=><option key={query} value={i}>{query}</option>)}
+      </select>
+    </label>
+    <div className="map" key={project+'-'+query}>
       <svg viewBox="0 0 500 320" preserveAspectRatio="none" aria-hidden="true">
-        {wires.map((d,i)=><g key={d}>
-          <path d={d} className="wire"/>
-          <path d={d} pathLength="100" className="pulse" style={{animationDelay: (i<2?0:i<4?0.85:1.7)+'s'}}/>
-        </g>)}
+        {wires.map((d,i)=>{
+          const step=example.steps[i];
+          return <g key={d} data-route={step!==null}>
+            <path d={d} className="wire"/>
+            {step!==null && <path d={d} pathLength="100" className="pulse" style={{animationDelay:step*.52+'s'}}/>}
+          </g>
+        })}
       </svg>
       {diagram.nodes.map(([name,icon],i)=><button key={name} className={'node n'+i}
         aria-pressed={selected===i} data-highlight={active===i}
+        data-route={edges.some((edge,k)=>example.steps[k]!==null && edge.includes(i))}
         onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(i)}} onPointerLeave={()=>setHover(null)}
-        onClick={()=>setSelected(i)} onFocus={()=>setSelected(i)}>
+        onClick={()=>{setHover(null);setSelected(selected===i?null:i)}}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[icon]}/></svg>{name}
       </button>)}
     </div>
-    <figcaption aria-live="polite"><strong>{diagram.nodes[active][0]}</strong>{diagram.nodes[active][2]}</figcaption>
-    <a className="projectLink" href={'#'+diagram.name.toLowerCase()} onClick={(event)=>{
-      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const target=document.getElementById(diagram.name.toLowerCase());
-      if(target instanceof HTMLDetailsElement){
-        target.open=true;
-        target.querySelector('summary')?.focus({preventScroll:true});
-      }
-    }}>View {diagram.name} project ↓</a>
+    <figcaption aria-live="polite"><strong>{active===null?'Simulated result':diagram.nodes[active][0]}</strong>
+      {active===null?example.result:diagram.nodes[active][2]}
+    </figcaption>
+    <a className="projectLink" href={'#'+diagram.name.toLowerCase()}>View {diagram.name} project ↓</a>
   </figure>
 }

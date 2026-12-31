@@ -12,7 +12,7 @@ export default function Reveal(){
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.sectionTitle, #work details, .split').forEach(el => {
+    document.querySelectorAll('.sectionTitle, .split').forEach(el => {
       if (el.getBoundingClientRect().top >= window.innerHeight) observer.observe(el);
     });
     return () => observer.disconnect();

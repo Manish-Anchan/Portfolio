@@ -13,22 +13,14 @@ export default function Navigation(){
       const atAbout=location.hash==='#about' && current?.id==='about';
       setActive(bottom && !atAbout ? 'contact' : current?.id??'');
     }
-    function followHash(){
-      const project=document.getElementById(location.hash.slice(1));
-      if(project instanceof HTMLDetailsElement && !project.open){
-        project.open=true;
-        project.scrollIntoView();
-      }
-      update();
-    }
-    followHash();
+    update();
     window.addEventListener('scroll',update,{passive:true});
     window.addEventListener('resize',update);
-    window.addEventListener('hashchange',followHash);
+    window.addEventListener('hashchange',update);
     return ()=>{
       window.removeEventListener('scroll',update);
       window.removeEventListener('resize',update);
-      window.removeEventListener('hashchange',followHash);
+      window.removeEventListener('hashchange',update);
     };
   },[]);
   return <nav aria-label="Portfolio">{sections.map(name=>{

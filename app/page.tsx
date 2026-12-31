@@ -1,12 +1,15 @@
+import Resume from './Resume';
 import Email from './Email';
 import Reveal from './Reveal';
 import Navigation from './Navigation';
-import Benchmark from './Benchmark';
+import Gallery from './Gallery';
+import Skills from './Skills';
+import Social from './Social';
 import Signal from './Signal';
-import {projects} from './projects';
+
 
 const github = 'https://github.com/Manish-Anchan';
-const linkedin = 'https://www.linkedin.com/in/maneesh-anchan-b-9a8b35265/';
+
 function Arrow(){return <span aria-hidden="true">↗</span>}
 
 export default function Home(){
@@ -17,58 +20,41 @@ export default function Home(){
     </header>
     <main id="main">
       <section className="hero" aria-label="Introduction">
-        <div><div className="label"><b/>AI engineer · Mangaluru, India</div>
-          <h1>Maneesh<br/>Anchan B<span>.</span></h1>
-          <p>I focus on applied AI, building agents that use tools, retrieve information and carry out multi-step tasks.</p>
-          <div className="actions"><a className="primary" href="#work">Selected work ↓</a><a className="resume" href="/Maneesh-Anchan-B.pdf" download="Maneesh-Anchan-B.pdf">Resume <span aria-hidden="true">↓</span></a><a href={github}>GitHub <Arrow/></a></div>
+        <div><div className="role"><strong>AI Engineer</strong><small>Mangaluru, India</small></div>
+          <h1><span className="nameLine">Maneesh</span> <span className="nameLine">Anchan B<span>.</span></span></h1>
+          <p>I build software that gives language models a job to do, a set of tools and clear limits.</p>
+          <div className="actions"><a className="primary" href="#work">Selected work ↓</a><Resume/><a href={github}>GitHub <Arrow/></a></div>
         </div>
         <Signal/>
       </section>
-      <section id="work">
-        <div className="sectionTitle"><h2>Selected work</h2><small>04 projects</small></div>
-        {projects.map((p,i)=><details key={p.repo} name="work" id={p.id} open={i===0}>
-          <summary><small>0{i+1}</small><div><h3>{p.name}</h3><p>{p.line}</p></div><small>{p.type}</small><i/></summary>
-          <div className="story">
-            <div><p className="lead">{p.description}</p>
-              <ul className="stack">{p.tools.split(', ').map(tool=><li key={tool}>{tool}</li>)}</ul>
-              <div className="actions">{p.demo && <a href={p.demo}>Live demo <Arrow/></a>}<a href={github+'/'+p.repo}>GitHub <Arrow/></a></div>
-            </div>
-            <div><h4>{p.question}</h4><p>{p.detail}</p><p>{p.build}</p></div>
-          </div>
-          {p.id==='novatech' && <Benchmark/>}
-        </details>)}
-      </section>
-      <section id="skills" className="split">
-        <h2>Technical skills</h2>
-        <dl>
-          <div><dt>Languages</dt><dd>Python, SQL, C++, TypeScript</dd></div>
-          <div><dt>AI engineering</dt><dd>LangGraph, LangChain, MCP, RAG</dd></div>
-          <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, WebSockets, REST</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, AWS EC2, Azure, Git</dd></div>
-          <div><dt>Search &amp; evaluation</dt><dd>Qdrant, FlashRank, RAGAS, Pydantic Logfire</dd></div>
-        </dl>
-      </section>
+      <Gallery/>
+      <Skills/>
       <section id="about" className="split">
-        <h2>About me</h2>
-        <div>
-          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I’m drawn to both applied AI and backend engineering.</p>
-        <p>I enjoy figuring out what a task needs from an AI agent, which steps are better handled by ordinary code, and where a person should have the final say.</p>
-        <p>I work mostly in Python with FastAPI, LangGraph and PostgreSQL. I use React and TypeScript to build the interfaces.</p>
+        <h2>About me<span>.</span></h2>
+        <div className="bio">
+          <p className="lead">I’m Maneesh, an AI &amp; ML graduate from Mangaluru. I like figuring out what happens between someone asking a question and getting an answer they can trust.</p>
+          <p>When I’m building an AI agent, I start by deciding what it should be allowed to do on its own. I’m just as interested in where it should stop and ask for a person’s input.</p>
+          <p>Most of my work is in Python with FastAPI, LangGraph and PostgreSQL. I use React and TypeScript for the parts people interact with.</p>
+        </div>
+        <div className="credentials">
           <div className="degree">
+            <small>Education · 2026</small>
             <strong>B.E. in Artificial Intelligence &amp; Machine Learning</strong>
-            Vivekananda College of Engineering and Technology, Puttur<br/>
-            Class of 2026 · CGPA 8.68/10
+            Vivekananda College of Engineering and Technology, Puttur · CGPA 8.68/10
+          </div>
+          <div className="degree">
+            <small>Certification · 2026</small>
             <a href="https://learn.microsoft.com/api/credentials/share/en-in/ManeeshAnchanB-2685/79533AA7419A72F?sharingId=11C6A410D1D56DD8">GitHub Foundations <Arrow/></a>
+            Issued in October · View on Microsoft Learn
           </div>
         </div>
       </section>
       <section id="contact" className="split">
-        <div><h2>Get in touch</h2><div className="label availability"><b/>Open to work</div></div>
-        <div>
-          <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or curious about a project, I’d love to hear from you.</p>
-          <Email/>
-          <div className="actions"><a href={linkedin}>LinkedIn <Arrow/></a><a href={github}>GitHub <Arrow/></a></div>
-        </div>
+        <div className="label availability"><b/>Open to work</div>
+        <h2>What should your agent do next<span>?</span></h2>
+        <p className="lead">I’m looking for my first role in applied AI or Python backend development. If you’re hiring or have a question about my work, I’d love to hear from you.</p>
+        <Email/>
+        <Social/>
       </section>
       <Reveal/>
     </main>

@@ -18,6 +18,11 @@ export default function Benchmark(){
       <h4>Retrieval performance</h4>
       <small>90 synthetic queries · 15 documents</small>
     </div>
+    <div className="benchStats">
+      <div><strong>80% → 86.7%</strong>Hit Rate@1</div>
+      <div><strong>+122 ms</strong>Added retrieval time</div>
+      <div><strong>90</strong>Synthetic queries</div>
+    </div>
     <div className="metrics" role="group" aria-label="Select retrieval metric">
       {metrics.map((m,i)=><button key={m.name} aria-pressed={index===i}
         onClick={()=>setIndex(i)}>{m.name}</button>)}
